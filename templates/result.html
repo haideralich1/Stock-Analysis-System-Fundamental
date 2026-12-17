@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}{{ result.ticker }} — SAS{% endblock %}
+
+{% block content %}
+
+<section class="result-header">
+  <a href="/" class="back-link">← Back</a>
+  <h1>
+    {{ result.company }}
+    <span class="ticker-symbol">{{ result.ticker }}</span>
+  </h1>
+  {% if result.price %}
+    <p class="result-price">Current price: <strong>${{ "%.2f"|format(result.price) }}</strong></p>
+  {% endif %}
+</section>
+
+<section class="overall-card {{ result.overall.rating|lower }}">
+  <div class="overall-left">
+    <div class="overall-label">Overall rating</div>
+    <div class="overall-rating">{{ result.overall.rating }}</div>
+    <div class="overall-score">{{ result.overall.score }} / 100</div>
+  </div>
+  <div class="overall-right">
+    <p>{{ result.overall.summary }}</p>
+  </div>
+</section>
+
+{% set fs = result.factor_scores %}
+{% set has_any_factor = fs and (fs.Value is not none or fs.Quality is not none or fs.Growth is not none or fs.Dividend is not none) %}
+
+{% if has_any_factor %}
+<section class="factor-scores-section">
+  <h2>Factor breakdown</h2>
+  <div class="factor-grid">
+
+    {% for name, tag in [
+        ("Value",    "Cheapness & valuation"),
+        ("Quality",  "Profitability & health"),
+        ("Growth",   "Expansion & momentum"),
+        ("Dividend", "Income & payout safety")
+    ] %}
+      {% if fs[name] is not none %}
+        {% set s = fs[name] %}
+        <div class="factor-card {{ 'good' if s >= 70 else 'ok' if s >= 40 else 'bad' }}">
+          <div class="factor-name">{{ name }}</div>
+          <div class="factor-score">{{ s }}<span>/100</span></div>
+          <p>{{ tag }}</p>
+        </div>
+      {% endif %}
+    {% endfor %}
+
+  </div>
+</section>
+{% endif %}
+
+<section class="metrics-section">
+  <h2>Metric breakdown</h2>
+  <div class="metrics-grid">
+    {% for m in result.metrics %}
+      <div class="metric-card {{ m.status }}">
+        <div class="metric-head">
+          <span class="metric-label">{{ m.label }}</span>
+          <span class="metric-value">{{ m.display }}</span>
+        </div>
+        <p class="metric-what">{{ m.what }}</p>
+        <p class="metric-why">{{ m.why }}</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% if result.data_source %}
+  <p class="data-source">Data source: {{ result.data_source }}</p>
+{% endif %}
+{% if result.disclaimer %}
+  <p class="disclaimer">{{ result.disclaimer }}</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Disclaimer — SAS{% endblock %}
+
+{% block content %}
+<section class="about">
+  <h1>Disclaimer</h1>
+
+  <p>
+    Stock Analysis System is an informational tool. It is designed to help you understand
+    basic financial metrics in plain English — nothing more.
+  </p>
+
+  <h2>Not financial advice</h2>
+  <p>
+    Nothing on this site is financial, investment, legal, or tax advice. The
+    ratings, scores, and explanations are general observations about publicly
+    reported data and should not be treated as a recommendation to buy, sell,
+    or hold any security.
+  </p>
+
+  <h2>Data accuracy</h2>
+  <p>
+    Data is pulled from third-party sources (SEC EDGAR via edgartools, and yfinance). It
+    may be delayed, incomplete, or contain errors. Always verify important
+    numbers against the company's official filings on SEC.gov before making
+    any decision.
+  </p>
+
+  <h2>No liability</h2>
+  <p>
+    Stock Analysis System and its operators are not liable for any loss or damage
+    arising from the use of this tool or the information it provides. You use
+    this site at your own risk.
+  </p>
+
+  <h2>Not a registered advisor</h2>
+  <p>
+    Stock Analysis System is not a registered investment advisor, broker-dealer, or
+    financial planner. If you need personalized advice, consult a licensed
+    professional.
+  </p>
+
+  <h2>US stocks only</h2>
+  <p>
+    The tool only supports US-listed tickers (NYSE, NASDAQ, AMEX). Non-US
+    tickers are rejected because the data sources and scoring rules are tuned
+    for US markets only.
+  </p>
+
+  <h2>Changes</h2>
+  <p>
+    This disclaimer may be updated at any time without notice.
+  </p>
+</section>
+{% endblock %}

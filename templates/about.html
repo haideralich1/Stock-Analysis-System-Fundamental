@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}About — SAS{% endblock %}
+
+{% block content %}
+<section class="about">
+  <h1>About SAS</h1>
+  <p>
+    Stock Analysis System is a simple tool that pulls publicly available financial data for
+    US-listed stocks and translates it into plain English. Enter any ticker and
+    get a clear breakdown of its valuation, balance sheet, cash flow, and
+    dividend health — no jargon, no spreadsheets, no signup.
+  </p>
+
+  <h2>Data sources</h2>
+  <p>
+    Fundamentals come from SEC EDGAR via the open-source
+    <a href="https://github.com/dgunning/edgartools" target="_blank" rel="noopener">edgartools</a>
+    library. Live prices and trailing ratios come from
+    <a href="https://github.com/ranaroussi/yfinance" target="_blank" rel="noopener">yfinance</a>.
+    No data is stored on this server — every request is fetched fresh.
+  </p>
+
+  <h2>Financial metrics used</h2>
+  <table class="metrics-table">
+    <thead>
+      <tr><th>Metric</th><th>What it means</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>P/E Ratio</td>
+        <td>How much investors pay for every $1 of yearly profit. Lower is usually cheaper.</td>
+      </tr>
+      <tr>
+        <td>P/B Ratio</td>
+        <td>Stock price compared to the company's net assets (what's left after debts).</td>
+      </tr>
+      <tr>
+        <td>P/S Ratio</td>
+        <td>Stock price compared to yearly revenue. Useful for companies that aren't yet profitable.</td>
+      </tr>
+      <tr>
+        <td>P/FCF Ratio</td>
+        <td>Stock price compared to free cash flow per share.</td>
+      </tr>
+      <tr>
+        <td>PEG Ratio</td>
+        <td>P/E adjusted for growth. Below 1 can mean undervalued.</td>
+      </tr>
+      <tr>
+        <td>ROE / ROA</td>
+        <td>How much profit the company generates from equity and from assets.</td>
+      </tr>
+      <tr>
+        <td>Margins</td>
+        <td>Gross, operating, and net margin — profitability at each stage.</td>
+      </tr>
+      <tr>
+        <td>Current Ratio</td>
+        <td>Whether the company can pay its short-term bills. Above 1 is generally safe.</td>
+      </tr>
+      <tr>
+        <td>Quick Ratio</td>
+        <td>Like current ratio, but excludes inventory.</td>
+      </tr>
+      <tr>
+        <td>Debt / Equity</td>
+        <td>How much the company relies on borrowed money vs. its own money. Lower is safer.</td>
+      </tr>
+      <tr>
+        <td>Interest Coverage</td>
+        <td>How many times operating income covers interest payments.</td>
+      </tr>
+      <tr>
+        <td>Free Cash Flow</td>
+        <td>Cash left after running the business and paying for investments. Positive is good.</td>
+      </tr>
+      <tr>
+        <td>Net Income</td>
+        <td>The company's bottom line — total revenue minus every expense and tax.</td>
+      </tr>
+      <tr>
+        <td>Revenue / EPS Growth</td>
+        <td>Year-over-year change in sales and per-share earnings.</td>
+      </tr>
+      <tr>
+        <td>Dividend Yield</td>
+        <td>Yearly dividend shown as a percentage of the stock price. Higher means more income.</td>
+      </tr>
+      <tr>
+        <td>Payout Ratio</td>
+        <td>What percentage of earnings is paid out as dividends. Very high payouts can be risky.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+{% endblock %}
