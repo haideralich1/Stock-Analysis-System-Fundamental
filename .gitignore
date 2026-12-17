@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Build / binaries
+build/
+dist/
+*.spec
+
+# Large local caches
+Datasource/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
